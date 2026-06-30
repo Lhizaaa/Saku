@@ -1,0 +1,18 @@
+node_modules
+dist
+dist-ssr
+*.local
+.vercel
+.DS_Store
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Generated PWA assets / icons (regenerated on build)
+public/pwa-192x192.png
+public/pwa-512x512.png
+public/pwa-maskable-512x512.png
+public/apple-touch-icon.png
+
+# vite-plugin-pwa generated service worker
+dev-dist

@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-bg text-text-primary font-sans antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Light theme overrides */
+html.light {
+  color-scheme: light;
+}
+html.light body {
+  @apply bg-[#F4F6FB] text-[#1A2138];
+}
+
+@layer components {
+  .surface {
+    @apply bg-surface border border-border rounded-2xl;
+  }
+  .num {
+    font-feature-settings: 'tnum';
+    font-variant-numeric: tabular-nums;
+  }
+  .money {
+    @apply font-mono num;
+  }
+  .nav-link {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-text-secondary transition-colors;
+  }
+  .nav-link-active {
+    @apply bg-surface-2 text-mint;
+  }
+}
+
+html.light .surface {
+  background-color: #ffffff;
+  border-color: #e4e8f2;
+}
+html.light .nav-link-active {
+  background-color: #eef1f8;
+}
+
+/* Thin, themed scrollbars */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: #232b45;
+  border-radius: 999px;
+}
+html.light *::-webkit-scrollbar-thumb {
+  background-color: #d3d9e6;
+}
+
+/* Hide number input spinners */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
